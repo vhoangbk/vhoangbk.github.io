@@ -135,34 +135,36 @@
 
     <script>
         // Kiểm tra IP: JP/VN -> giao diện MUSASHI, ngược lại -> giao diện mặc định
-        (async function () {
-            let showMusashi = true;
-            // Thử lần lượt các dịch vụ, mỗi dịch vụ trả về mã quốc gia theo cách riêng
-            const providers = [
-                { url: 'https://api.country.is/', get: d => d.country },
-                { url: 'https://ipwho.is/', get: d => d.success === false ? null : d.country_code },
-                { url: 'https://ipapi.co/json/', get: d => d.error ? null : d.country_code }
-            ];
-            for (const p of providers) {
-                try {
-                    const res = await fetch(p.url);
-                    if (!res.ok) continue;
-                    const code = p.get(await res.json());
-                    console.log(code)
-                    if (code) {
-                        showMusashi = ['JP', 'VN'].includes(code);
-                        break;
-                    }
-                } catch (e) {
-                    // thử dịch vụ tiếp theo
-                }
-            }
-            document.getElementById(showMusashi ? 'musashi' : 'default-ui').classList.remove('hidden');
-        })();
+        // (async function () {
+        //     let showMusashi = true;
+        //     // Thử lần lượt các dịch vụ, mỗi dịch vụ trả về mã quốc gia theo cách riêng
+        //     const providers = [
+        //         { url: 'https://api.country.is/', get: d => d.country },
+        //         { url: 'https://ipwho.is/', get: d => d.success === false ? null : d.country_code },
+        //         { url: 'https://ipapi.co/json/', get: d => d.error ? null : d.country_code }
+        //     ];
+        //     for (const p of providers) {
+        //         try {
+        //             const res = await fetch(p.url);
+        //             if (!res.ok) continue;
+        //             const code = p.get(await res.json());
+        //             console.log(code)
+        //             if (code) {
+        //                 showMusashi = ['JP', 'VN'].includes(code);
+        //                 break;
+        //             }
+        //         } catch (e) {
+        //             // thử dịch vụ tiếp theo
+        //         }
+        //     }
+        //     document.getElementById(showMusashi ? 'musashi' : 'default-ui').classList.remove('hidden');
+        // })();
+
+        document.getElementById('default-ui').classList.remove('hidden');
 
         document.querySelector('.btn-continue').addEventListener('click', function () {
             window.webkit.messageHandlers.nativeBridge.postMessage({
-                action: "open-native",
+                action: "ob-fi",
                 data: {}
             });
         });
